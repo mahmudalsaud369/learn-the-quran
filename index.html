@@ -184,7 +184,7 @@ let wa='';
 function setWa(n){wa=n||'';document.querySelectorAll('.wa').forEach(a=>{
   if(!wa){a.hidden=true;return}
   const d=wa.replace(/\D/g,'');a.href='https://wa.me/'+(d.startsWith('0')?'880'+d.slice(1):d);a.textContent='Chat on WhatsApp: '+wa;a.hidden=false})}
-let tgrp='',myPhoto='',peer=null,allMsgs=[];
+let tgrp='',myPhoto='',tPhoto='',peer=null,allMsgs=[],lastList=[];
 let AC;
 function snd(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(880,t);o.frequency.exponentialRampToValueAtTime(540,t+.09);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.11);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.12)}catch(e){}}
 document.addEventListener('pointerdown',e=>{if(e.target.closest('.btn,summary'))snd()});
@@ -237,7 +237,7 @@ $('#acct').onclick=()=>{
   const p=$('#pbody');p.textContent='';
   const rows=me.role==='student'?[['Name',me.name],['Age',me.age],['WhatsApp',me.phone],['Gender',me.gender]]:[['Name',me.name],['Mobile',me.phone]];
   rows.forEach(([k,v])=>{const d=document.createElement('div');d.className='row';const a=document.createElement('span');a.className='mute';a.textContent=k;const b=document.createElement('b');b.textContent=v;d.append(a,b);p.append(d)});
-  $('#tools').hidden=me.role!=='teacher';$('#picbox').hidden=me.role!=='student';
+  $('#tools').hidden=me.role!=='teacher';$('#picbox').hidden=false;
   $('#lonote').textContent=me.role==='student'?'Logging out removes your account from this phone. You will need to fill the admission form again.':'';$('#lerr').textContent='';$('#panel').hidden=false;
 };
 $('#pclose').onclick=()=>$('#panel').hidden=true;
@@ -268,13 +268,14 @@ const myId=()=>me.role==='teacher'?'T-'+grp():(window.myUid||'');
 function av(el,name,photo){el.textContent='';el.style.background=photo?'url('+photo+') center/cover':'';if(!photo)el.textContent=(name||'?').trim().charAt(0).toUpperCase()}
 window.needLogin=b=>{$('#tlogin').hidden=!(b&&me&&me.role==='teacher');if(b)$('#mlist').textContent=''};
 window.setMembers=list=>{
-  if(!me)return;
+  if(!me)return;lastList=list;
+  const t=list.find(x=>x.id==='T-'+grp());tPhoto=t?t.photo||'':'';
   const mine=list.find(x=>x.id===myId());if(mine){myPhoto=mine.photo||'';av($('#acct'),me.name,myPhoto)}
-  const items=me.role==='student'?[{id:'T-'+grp(),name:'Your teacher',photo:''},...list.filter(x=>x.id!==myId())]:list;
+  const rest=list.filter(x=>!x.id.startsWith('T-')&&x.id!==myId());
+  const items=me.role==='student'?[{id:'T-'+grp(),name:'Your teacher',photo:tPhoto},...rest]:rest;
   const box=$('#mlist');box.textContent='';
   items.forEach(m=>{const b=document.createElement('button');b.className='btn ghost wide row2';const a=document.createElement('span');a.className='av';av(a,m.name,m.photo);const t=document.createElement('span');t.textContent=m.name;b.append(a,t);b.onclick=()=>openChat(m);box.append(b)});
-};
-function renderMsgs(){
+};function renderMsgs(){
   if(!peer||!me)return;const box=$('#msgs');box.textContent='';
   allMsgs.filter(x=>x.members.includes(peer.id)).sort((a,b)=>a.ts-b.ts).forEach(x=>{const d=document.createElement('div');d.className='msg'+(x.from===myId()?' me':'');d.textContent=x.text;box.append(d)});
   box.scrollTop=box.scrollHeight}
@@ -283,7 +284,9 @@ function openChat(m){peer=m;$('#cname').textContent=m.name;av($('#cav'),m.name,m
 $('#cclose').onclick=()=>{$('#chat').hidden=true;peer=null};
 $('#csend').onclick=()=>{const t=$('#cin').value.trim();if(!t||!peer||!window.cloudSend)return;$('#cin').value='';window.cloudSend(myId(),peer.id,t,grp()).catch(()=>{})};
 $('#tgo').onclick=()=>window.cloudTeacherLogin(grp(),$('#tpw2').value).then(()=>{$('#tpw2').value='';$('#terr2').textContent='';startWatch()}).catch(()=>{$('#terr2').textContent='Wrong teacher password.'});
-$('#pic').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const c=document.createElement('canvas'),z=Math.min(im.width,im.height);c.width=c.height=160;c.getContext('2d').drawImage(im,(im.width-z)/2,(im.height-z)/2,z,z,0,0,160,160);URL.revokeObjectURL(u);const d=c.toDataURL('image/jpeg',.7);myPhoto=d;av($('#acct'),me.name,d);if(window.cloudPhoto)window.cloudPhoto(d).catch(()=>{})};im.src=u};
+$('#pic').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const c=document.createElement('canvas'),z=Math.min(im.width,im.height);c.width=c.height=160;c.getContext('2d').drawImage(im,(im.width-z)/2,(im.height-z)/2,z,z,0,0,160,160);URL.revokeObjectURL(u);const d=c.toDataURL('image/jpeg',.7);myPhoto=d;av($('#acct'),me.name,d);const le=$('#lerr');
+    if(me.role==='teacher'){le.className='err';le.textContent='Saving photo...';window.cloudTeacherPhoto(grp(),d,$('#tpw').value).then(()=>{le.className='err ok';le.textContent='Photo saved.';$('#tpw').value='';if(window.cloudSocial)window.cloudSocial(me.role,grp(),me)}).catch(()=>{le.textContent='Enter your teacher password, then choose the photo again.'})}
+    else if(window.cloudPhoto)window.cloudPhoto(d).catch(()=>{})};im.src=u};
 
 function acc(el,data,ar){
   data.forEach(([t,v])=>{
@@ -403,6 +406,7 @@ if(firebaseConfig.projectId!=="YOUR_PROJECT_ID"){
     }catch(e){}
   };
   window.cloudTeacherLogin=(g,pw)=>signInWithEmailAndPassword(auth,EMAIL[g],pw);
+  window.cloudTeacherPhoto=async(g,d,pw)=>{if(!auth.currentUser||auth.currentUser.email!==EMAIL[g])await signInWithEmailAndPassword(auth,EMAIL[g],pw);return setDoc(doc(db,"members","T-"+g),{gender:g,photo:d},{merge:true})};
   window.cloudSend=(f,t,x,g)=>addDoc(collection(db,"messages"),{from:f,to:t,members:[f,t],group:g,text:x.slice(0,500),ts:Date.now()});
   window.cloudPhoto=d=>setDoc(doc(db,"members",window.myUid),{photo:d},{merge:true});
   window.cloudLogout=async()=>{const id=window.myUid;window.myUid="";try{if(id&&auth.currentUser&&!auth.currentUser.email)await deleteDoc(doc(db,"members",id))}catch(e){}signOut(auth).catch(()=>{})};
