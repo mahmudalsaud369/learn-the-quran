@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Learn The Quran</title>
 <link rel="manifest" href="manifest.json">
+<meta name="google-site-verification" content="8qi7HIePYLlB1u4ZKLItmker8IapA9OLMtURsU2ORoo" />
 <meta name="theme-color" content="#0f3d2c">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -33,6 +34,11 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.2}
 .ghost[aria-pressed="true"]{background:linear-gradient(180deg,var(--g2),var(--g));color:#fff}
 .wide{width:100%;display:block}
 .tg[aria-pressed="true"]{background:linear-gradient(180deg,var(--b2),var(--b));color:#fff}
+.av{width:44px;height:44px;border-radius:50%;background:linear-gradient(180deg,var(--g2),var(--g));color:#fff;display:grid;place-items:center;font-weight:600;flex:none}
+.row2{display:flex;align-items:center;gap:14px;text-align:left}
+.msgs{height:46vh;overflow:auto;display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.msg{max-width:80%;padding:10px 16px;border-radius:20px;background:var(--bg);align-self:flex-start;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--g);color:#fff}
 .stack{display:grid;gap:16px}
 input{width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:14px 22px;font:inherit}
 label{display:block;font-weight:600;margin:0 0 6px 8px}
@@ -125,6 +131,10 @@ summary::-webkit-details-marker{display:none}
   </div>
   <button class="btn green wide live" id="goLive" style="margin-top:22px">Live Class</button>
   <a class="btn ghost live wa" target="_blank" rel="noopener noreferrer"></a>
+  <div class="card"><h2 id="mtitle">Classmates</h2>
+    <p class="mute" style="margin:6px 0 0;font-size:.9rem">Only people of your own group are shown here.</p>
+    <div id="tlogin" hidden style="margin-top:14px"><input id="tpw2" type="password" placeholder="Teacher password"><button class="btn blue wide" id="tgo" style="margin-top:12px">Open students</button><p class="err" id="terr2"></p></div>
+    <div id="mlist" class="stack" style="margin-top:14px"></div></div>
   <div class="card"><h2>Tajweed</h2><div id="taj"></div></div>
   <div class="card"><h2>Daily Amal</h2><div id="amal"></div></div>
 </section>
@@ -138,6 +148,13 @@ summary::-webkit-details-marker{display:none}
     <div style="margin-top:22px"><button class="btn ghost" id="lback">Back to home</button></div>
   </div>
 </section>
+
+<div class="sheet" id="chat" hidden><div class="card">
+  <div class="top"><span class="av" id="cav"></span><h3 id="cname"></h3></div>
+  <div class="msgs" id="msgs"></div>
+  <div style="display:flex;gap:10px;margin-top:12px"><input id="cin" placeholder="Write a message" maxlength="500"><button class="btn green" id="csend">Send</button></div>
+  <button class="btn ghost wide" id="cclose" style="margin-top:12px">Close</button>
+</div></div>
 
 <div class="sheet" id="panel" hidden>
   <div class="card">
@@ -153,6 +170,7 @@ summary::-webkit-details-marker{display:none}
       <button class="btn blue wide" id="slink" style="margin-top:12px">Save link</button>
       <p class="err" id="lerr"></p>
     </div>
+    <div id="picbox" hidden style="margin-top:14px"><label class="btn ghost wide" style="text-align:center">Change photo<input id="pic" type="file" accept="image/*" hidden></label></div>
     <p class="mute" id="lonote" style="font-size:.9rem;margin:18px 0 0 8px"></p>
     <button class="btn ghost wide" id="logout" style="margin-top:12px">Log out</button>
     <button class="btn ghost wide" id="pclose" style="margin-top:14px">Close</button>
@@ -166,7 +184,7 @@ let wa='';
 function setWa(n){wa=n||'';document.querySelectorAll('.wa').forEach(a=>{
   if(!wa){a.hidden=true;return}
   const d=wa.replace(/\D/g,'');a.href='https://wa.me/'+(d.startsWith('0')?'880'+d.slice(1):d);a.textContent='Chat on WhatsApp: '+wa;a.hidden=false})}
-let tgrp='';
+let tgrp='',myPhoto='',peer=null,allMsgs=[];
 let AC;
 function snd(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(880,t);o.frequency.exponentialRampToValueAtTime(540,t+.09);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.11);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.12)}catch(e){}}
 document.addEventListener('pointerdown',e=>{if(e.target.closest('.btn,summary'))snd()});
@@ -184,11 +202,11 @@ function renderLink(){
   $('#meet').value=link;$('#twa').value=wa;
 }
 function enter(){
-  $('#acct').textContent=me.name.trim().charAt(0).toUpperCase();
+  av($('#acct'),me.name,myPhoto);
   $('#chip').textContent=me.role==='teacher'?'Teacher account':'Student account';
   startWatch();show('home');
 }
-function startWatch(){link='';setWa(grp()==='male'?WA_NUMBER:'');renderLink();if(window.cloudWatch)window.cloudWatch(grp())}
+function startWatch(){link='';setWa(grp()==='male'?WA_NUMBER:'');renderLink();$('#mtitle').textContent=me.role==='teacher'?'My students':'Classmates';$('#mlist').textContent='';if(window.cloudWatch)window.cloudWatch(grp());if(window.cloudSocial)window.cloudSocial(me.role,grp(),me)}
 if(me&&me.name)enter();else show('choose');
 
 window.setLink=(u,w)=>{link=okLink(u)?u:'';setWa(w||(grp()==='male'?WA_NUMBER:''));renderLink()};
@@ -219,7 +237,7 @@ $('#acct').onclick=()=>{
   const p=$('#pbody');p.textContent='';
   const rows=me.role==='student'?[['Name',me.name],['Age',me.age],['WhatsApp',me.phone],['Gender',me.gender]]:[['Name',me.name],['Mobile',me.phone]];
   rows.forEach(([k,v])=>{const d=document.createElement('div');d.className='row';const a=document.createElement('span');a.className='mute';a.textContent=k;const b=document.createElement('b');b.textContent=v;d.append(a,b);p.append(d)});
-  $('#tools').hidden=me.role!=='teacher';
+  $('#tools').hidden=me.role!=='teacher';$('#picbox').hidden=me.role!=='student';
   $('#lonote').textContent=me.role==='student'?'Logging out removes your account from this phone. You will need to fill the admission form again.':'';$('#lerr').textContent='';$('#panel').hidden=false;
 };
 $('#pclose').onclick=()=>$('#panel').hidden=true;
@@ -228,8 +246,8 @@ $('#logout').onclick=()=>{
   const b=$('#logout');
   if(!lo){lo=1;b.textContent='Tap again to log out';setTimeout(()=>{lo=0;b.textContent='Log out'},4000);return}
   try{localStorage.removeItem('ltq');localStorage.removeItem('ltq_link')}catch(e){}
-  if(window.cloudLogout)window.cloudLogout();
-  me=null;link='';gender='';lo=0;b.textContent='Log out';
+  if(window.cloudSocial)window.cloudSocial('none');if(window.cloudLogout)window.cloudLogout();
+  me=null;link='';gender='';lo=0;myPhoto='';peer=null;allMsgs=[];$('#chat').hidden=true;b.textContent='Log out';
   document.querySelectorAll('input').forEach(i=>i.value='');
   document.querySelectorAll('.g,.tg').forEach(x=>x.setAttribute('aria-pressed','false'));tgrp='';
   ['#serr','#terr','#lerr'].forEach(i=>$(i).textContent='');
@@ -242,9 +260,30 @@ $('#slink').onclick=()=>{
   if(w&&!/^\+?[0-9 ]{7,16}$/.test(w)){say('Please enter a valid WhatsApp number.');return}
   if(!window.cloudSave){say('Firebase is not connected yet.');return}
   say('Saving...');
-  window.cloudSave(grp(),u,w,$('#tpw').value).then(()=>{$('#tpw').value='';say('Saved. Students will see this link now.',true)})
+  window.cloudSave(grp(),u,w,$('#tpw').value).then(()=>{$('#tpw').value='';say('Saved. Students will see this link now.',true);if(window.cloudSocial)window.cloudSocial(me.role,grp(),me)})
   .catch(e=>say(e&&String(e.code).startsWith('auth/')?'Wrong teacher password.':'Could not save. Please try again.'));
 };
+
+const myId=()=>me.role==='teacher'?'T-'+grp():(window.myUid||'');
+function av(el,name,photo){el.textContent='';el.style.background=photo?'url('+photo+') center/cover':'';if(!photo)el.textContent=(name||'?').trim().charAt(0).toUpperCase()}
+window.needLogin=b=>{$('#tlogin').hidden=!(b&&me&&me.role==='teacher');if(b)$('#mlist').textContent=''};
+window.setMembers=list=>{
+  if(!me)return;
+  const mine=list.find(x=>x.id===myId());if(mine){myPhoto=mine.photo||'';av($('#acct'),me.name,myPhoto)}
+  const items=me.role==='student'?[{id:'T-'+grp(),name:'Your teacher',photo:''},...list.filter(x=>x.id!==myId())]:list;
+  const box=$('#mlist');box.textContent='';
+  items.forEach(m=>{const b=document.createElement('button');b.className='btn ghost wide row2';const a=document.createElement('span');a.className='av';av(a,m.name,m.photo);const t=document.createElement('span');t.textContent=m.name;b.append(a,t);b.onclick=()=>openChat(m);box.append(b)});
+};
+function renderMsgs(){
+  if(!peer||!me)return;const box=$('#msgs');box.textContent='';
+  allMsgs.filter(x=>x.members.includes(peer.id)).sort((a,b)=>a.ts-b.ts).forEach(x=>{const d=document.createElement('div');d.className='msg'+(x.from===myId()?' me':'');d.textContent=x.text;box.append(d)});
+  box.scrollTop=box.scrollHeight}
+window.setMsgs=l=>{allMsgs=l;renderMsgs()};
+function openChat(m){peer=m;$('#cname').textContent=m.name;av($('#cav'),m.name,m.photo);$('#chat').hidden=false;renderMsgs()}
+$('#cclose').onclick=()=>{$('#chat').hidden=true;peer=null};
+$('#csend').onclick=()=>{const t=$('#cin').value.trim();if(!t||!peer||!window.cloudSend)return;$('#cin').value='';window.cloudSend(myId(),peer.id,t,grp()).catch(()=>{})};
+$('#tgo').onclick=()=>window.cloudTeacherLogin(grp(),$('#tpw2').value).then(()=>{$('#tpw2').value='';$('#terr2').textContent='';startWatch()}).catch(()=>{$('#terr2').textContent='Wrong teacher password.'});
+$('#pic').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const c=document.createElement('canvas'),z=Math.min(im.width,im.height);c.width=c.height=160;c.getContext('2d').drawImage(im,(im.width-z)/2,(im.height-z)/2,z,z,0,0,160,160);URL.revokeObjectURL(u);const d=c.toDataURL('image/jpeg',.7);myPhoto=d;av($('#acct'),me.name,d);if(window.cloudPhoto)window.cloudPhoto(d).catch(()=>{})};im.src=u};
 
 function acc(el,data,ar){
   data.forEach(([t,v])=>{
@@ -319,8 +358,8 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
 </script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getFirestore,doc,setDoc,onSnapshot,collection,addDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import {getAuth,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,setDoc,onSnapshot,collection,addDoc,query,where,deleteDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getAuth,signInWithEmailAndPassword,signOut,signInAnonymously} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 // PASTE YOUR FIREBASE CONFIG HERE (replace the whole block below)
 const firebaseConfig={
@@ -342,7 +381,31 @@ if(firebaseConfig.projectId!=="YOUR_PROJECT_ID"){
   };
   let unsub=null;
   window.cloudWatch=g=>{if(unsub)unsub();unsub=onSnapshot(ref(g),s=>{const d=s.exists()?s.data():{};if(window.setLink)window.setLink(d.url||'',d.wa||'')},()=>{})};
-  window.cloudLogout=()=>signOut(auth).catch(()=>{});
+  let u2=[];
+  window.cloudSocial=async(role,g,m)=>{
+    u2.forEach(f=>f());u2=[];
+    if(role==="none")return;
+    try{
+      await auth.authStateReady();
+      let id;
+      if(role==="student"){
+        if(auth.currentUser&&auth.currentUser.email)await signOut(auth);
+        if(!auth.currentUser)await signInAnonymously(auth);
+        id=window.myUid=auth.currentUser.uid;
+        await setDoc(doc(db,"members",id),{name:m.name,gender:g},{merge:true});
+      }else{
+        if(!auth.currentUser||auth.currentUser.email!==EMAIL[g]){if(window.needLogin)window.needLogin(true);return}
+        id="T-"+g;
+      }
+      if(window.needLogin)window.needLogin(false);
+      u2.push(onSnapshot(query(collection(db,"members"),where("gender","==",g)),s=>window.setMembers(s.docs.map(d=>({id:d.id,...d.data()}))),()=>{}));
+      u2.push(onSnapshot(query(collection(db,"messages"),where("members","array-contains",id)),s=>window.setMsgs(s.docs.map(d=>d.data())),()=>{}));
+    }catch(e){}
+  };
+  window.cloudTeacherLogin=(g,pw)=>signInWithEmailAndPassword(auth,EMAIL[g],pw);
+  window.cloudSend=(f,t,x,g)=>addDoc(collection(db,"messages"),{from:f,to:t,members:[f,t],group:g,text:x.slice(0,500),ts:Date.now()});
+  window.cloudPhoto=d=>setDoc(doc(db,"members",window.myUid),{photo:d},{merge:true});
+  window.cloudLogout=async()=>{const id=window.myUid;window.myUid="";try{if(id&&auth.currentUser&&!auth.currentUser.email)await deleteDoc(doc(db,"members",id))}catch(e){}signOut(auth).catch(()=>{})};
   window.cloudAdd=m=>addDoc(collection(db,"students"),{name:m.name,age:m.age,phone:m.phone,gender:m.gender,createdAt:Date.now()}).catch(()=>{});
   if(window.startWatch)window.startWatch();
 }
