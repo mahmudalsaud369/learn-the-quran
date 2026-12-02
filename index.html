@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Learn The Quran</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f3d2c">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fraunces:wght@600;700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -301,6 +305,7 @@ acc($('#amal'),[
 ["هُوَ اللَّهُ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ الْمَلِكُ الْقُدُّوسُ السَّلَامُ الْمُؤْمِنُ الْمُهَيْمِنُ الْعَزِيزُ الْجَبَّارُ الْمُتَكَبِّرُ ۚ سُبْحَانَ اللَّهِ عَمَّا يُشْرِكُونَ","তিনিই আল্লাহ, যিনি ছাড়া কোনো উপাস্য নেই। তিনি অধিপতি, পবিত্র, শান্তিদাতা, নিরাপত্তাদাতা, রক্ষক, পরাক্রমশালী, প্রবল, মহিমান্বিত। তারা যা শরীক করে, আল্লাহ তা থেকে পবিত্র।"],
 ["هُوَ اللَّهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ ۖ لَهُ الْأَسْمَاءُ الْحُسْنَىٰ ۚ يُسَبِّحُ لَهُ مَا فِي السَّمَاوَاتِ وَالْأَرْضِ ۖ وَهُوَ الْعَزِيزُ الْحَكِيمُ","তিনিই আল্লাহ, সৃষ্টিকর্তা, উদ্ভাবক, রূপদাতা। সুন্দর নামসমূহ তাঁরই। আসমান ও যমীনের সবকিছু তাঁর পবিত্রতা ঘোষণা করে। তিনি পরাক্রমশালী, প্রজ্ঞাময়।"]]]
 ],true);
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
