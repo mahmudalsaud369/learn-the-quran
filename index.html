@@ -83,6 +83,10 @@ body{background:radial-gradient(900px 520px at 8% -6%,rgba(45,189,110,.12),trans
 h2{font-size:1.45rem}
 h2::after{content:"";display:block;width:34px;height:4px;border-radius:4px;margin-top:8px;background:linear-gradient(90deg,var(--g2),var(--b2))}
 .center h2::after{margin-left:auto;margin-right:auto}
+.logo{display:block;width:min(300px,80%);margin:0 auto 10px;border-radius:24px}
+.hbadge{width:150px;margin:0 auto 10px;background:#fff;border-radius:26px;padding:6px 10px;box-shadow:var(--sh)}
+.hbadge img{display:block;width:100%}
+.tlogo{height:48px;border-radius:14px;background:#fff;padding:2px 8px;box-shadow:0 4px 12px -4px rgba(0,0,0,.25)}
 .brand{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;background:url(icon-192.png) center/cover;box-shadow:var(--sh)}
 .hero{padding:44px 20px 32px;background:radial-gradient(circle at 12% 8%,rgba(255,255,255,.14) 0 110px,transparent 111px),radial-gradient(circle at 92% 92%,rgba(236,220,168,.18) 0 150px,transparent 151px),radial-gradient(circle,rgba(255,255,255,.07) 0 2px,transparent 3px) 0 0/26px 26px,linear-gradient(160deg,#0b3b2c,#1b6e50)}
 .ht{font-size:2.1rem;color:#fff;margin-top:18px}
@@ -103,7 +107,7 @@ h2::after{content:"";display:block;width:34px;height:4px;border-radius:4px;margi
 
 <section class="view pick" id="choose">
   <div class="card center">
-    <div class="brand"></div>
+    <img class="logo" src="logo.png" alt="Learn The Quran">
     <h1>Learn The Quran</h1>
     <p class="mute">Choose how you would like to join.</p>
     <p class="mute" style="font-size:.9rem;margin-top:4px">Live classes | Tajweed | The full Quran with Bengali meaning</p>
@@ -146,8 +150,9 @@ h2::after{content:"";display:block;width:34px;height:4px;border-radius:4px;margi
 </section>
 
 <section class="view" id="home" hidden>
-  <div class="top"><button class="btn avatar" id="acct" aria-label="My account"></button><h3>Learn The Quran</h3></div>
+  <div class="top"><button class="btn avatar" id="acct" aria-label="My account"></button><img class="tlogo" src="emblem.png" alt=""><h3>Learn The Quran</h3></div>
   <div class="hero">
+    <div class="hbadge"><img src="emblem.png" alt="Learn The Quran"></div>
     <div class="bis" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
     <p>In the name of Allah, the Most Gracious, the Most Merciful</p>
     <h1 class="ht">Learn The Quran</h1>
