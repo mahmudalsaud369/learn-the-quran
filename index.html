@@ -10,7 +10,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fraunces:wght@600;700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Fraunces:wght@600;700&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eef3f1;--card:#fff;--ink:#12201a;--mute:#5b6b63;--line:#d9e3de;--g:#1e9e57;--g2:#2dbd6e;--b:#2c6fe0;--b2:#4f8cf5;--hero:#0f3d2c;--gold:#ecdca8;
 --sh:0 1px 2px rgba(0,0,0,.18),0 6px 12px -2px rgba(0,0,0,.16),0 16px 28px -6px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -2px 4px rgba(0,0,0,.12);
@@ -74,14 +74,39 @@ summary::-webkit-details-marker{display:none}
 .sheet .card{width:100%;max-width:420px;margin:auto}
 .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .live{display:block;text-align:center;text-decoration:none;margin-top:18px}
+body{background:radial-gradient(900px 520px at 8% -6%,rgba(45,189,110,.12),transparent 60%),radial-gradient(800px 520px at 100% 0,rgba(44,111,224,.09),transparent 55%),var(--bg)}
+.card{border-radius:32px;border-color:transparent;box-shadow:0 14px 40px -18px rgba(15,61,44,.30),0 2px 6px rgba(15,61,44,.05);animation:rise .6s both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.view:not([hidden]){animation:fade .35s both}
+@keyframes fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.card,.view:not([hidden]){animation:none}}
+h2{font-size:1.45rem}
+h2::after{content:"";display:block;width:34px;height:4px;border-radius:4px;margin-top:8px;background:linear-gradient(90deg,var(--g2),var(--b2))}
+.center h2::after{margin-left:auto;margin-right:auto}
+.brand{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;background:url(icon-192.png) center/cover;box-shadow:var(--sh)}
+.hero{padding:44px 20px 32px;background:radial-gradient(circle at 12% 8%,rgba(255,255,255,.14) 0 110px,transparent 111px),radial-gradient(circle at 92% 92%,rgba(236,220,168,.18) 0 150px,transparent 151px),radial-gradient(circle,rgba(255,255,255,.07) 0 2px,transparent 3px) 0 0/26px 26px,linear-gradient(160deg,#0b3b2c,#1b6e50)}
+.ht{font-size:2.1rem;color:#fff;margin-top:18px}
+.hg{color:var(--gold)!important;font-weight:500}
+.hstats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.hstats span{padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.13);font-size:.85rem;color:#e6f2ec}
+.white{background:linear-gradient(180deg,#fff,#e9f1ed);color:var(--hero)}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:4;display:flex;gap:6px;padding:7px;border-radius:999px;background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 10px 30px -8px rgba(0,0,0,.30),0 0 0 1px var(--line)}
+.nb{padding:11px 17px;font-size:.92rem;background:transparent;color:var(--ink);box-shadow:none}
+.nb[aria-pressed="true"]{background:linear-gradient(180deg,var(--g2),var(--g));color:#fff;box-shadow:var(--sh)}
+.view{padding-bottom:120px}
+.ayah{padding:14px 0;border-bottom:1px solid var(--line)}
+.ayah .ar{font-family:"Amiri Quran",Amiri,"Noto Naskh Arabic",serif;font-size:1.9rem;line-height:2.5}
+.nobn .bn{display:none}
 </style>
 </head>
 <body>
 
 <section class="view pick" id="choose">
   <div class="card center">
+    <div class="brand"></div>
     <h1>Learn The Quran</h1>
     <p class="mute">Choose how you would like to join.</p>
+    <p class="mute" style="font-size:.9rem;margin-top:4px">Live classes | Tajweed | The full Quran with Bengali meaning</p>
     <div class="stack" style="margin-top:22px">
       <button class="btn green wide" id="goS">I am Student</button>
       <button class="btn blue wide" id="goT">I am Teacher</button>
@@ -125,7 +150,11 @@ summary::-webkit-details-marker{display:none}
   <div class="hero">
     <div class="bis" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
     <p>In the name of Allah, the Most Gracious, the Most Merciful</p>
+    <h1 class="ht">Learn The Quran</h1>
+    <p id="greet" class="hg"></p>
     <span class="chip" id="chip"></span>
+    <div class="hstats"><span>114 Surahs</span><span>6,236 Ayahs</span><span>Live classes</span></div>
+    <div class="stack" style="margin-top:22px"><button class="btn white wide" id="heroQ">Read the Quran</button><button class="btn green wide" id="heroL">Join Live Class</button></div>
   </div>
   <div class="card">
     <h2>What you will find here</h2>
@@ -142,7 +171,7 @@ summary::-webkit-details-marker{display:none}
     <p class="mute" style="margin:6px 0 0;font-size:.9rem">Only people of your own group are shown here.</p>
     <div id="tlogin" hidden style="margin-top:14px"><input id="tpw2" type="password" placeholder="Teacher password"><button class="btn blue wide" id="tgo" style="margin-top:12px">Open students</button><p class="err" id="terr2"></p></div>
     <div id="mlist" class="stack" style="margin-top:14px"></div></div>
-  <div class="card"><h2>Notice board</h2>
+  <div class="card" id="notice"><h2>Notice board</h2>
     <div id="ncomp" hidden style="margin-top:14px">
       <textarea id="ntext" rows="3" placeholder="Write a notice" maxlength="2000"></textarea>
       <label class="btn ghost wide" style="text-align:center;margin-top:12px">Attach photo, audio or video<input id="nfile" type="file" accept="image/*,audio/*,video/*" hidden></label>
@@ -155,6 +184,23 @@ summary::-webkit-details-marker{display:none}
   <div class="card"><h2>Daily Amal</h2><div id="amal"></div></div>
 </section>
 
+<section class="view" id="quran" hidden>
+  <div class="top"><h2 style="margin:0">Holy Quran</h2></div>
+  <div id="qlist">
+    <div class="card"><input id="qsearch" placeholder="Search surah by name or number"><button class="btn green wide" id="qresume" hidden style="margin-top:12px"></button></div>
+    <div class="card"><div id="slist" class="stack"></div></div>
+  </div>
+  <div id="reader" hidden><div class="card">
+    <button class="btn ghost" id="qback">All surahs</button>
+    <h2 id="rtitle" style="margin-top:16px"></h2>
+    <p class="mute" id="rsub" style="margin:6px 0 0"></p>
+    <audio id="qaudio" controls preload="none" style="width:100%;margin-top:14px"></audio>
+    <button class="btn ghost" id="tbn" aria-pressed="true" style="margin-top:14px">Bengali meaning</button>
+    <div id="rbody" style="margin-top:12px"></div>
+    <div style="display:flex;gap:10px;margin-top:18px"><button class="btn ghost" id="qprev">Previous</button><button class="btn green" id="qnext">Next surah</button></div>
+  </div></div>
+</section>
+
 <section class="view" id="live" hidden>
   <div class="card center">
     <h2>Live Class</h2>
@@ -164,6 +210,10 @@ summary::-webkit-details-marker{display:none}
     <div style="margin-top:22px"><button class="btn ghost" id="lback">Back to home</button></div>
   </div>
 </section>
+
+<nav class="nav" id="nav" hidden>
+  <button class="btn nb" data-v="home">Home</button><button class="btn nb" data-v="quran">Quran</button><button class="btn nb" data-v="live">Live</button><button class="btn nb" data-v="notices">Notices</button>
+</nav>
 
 <div class="sheet" id="chat" hidden><div class="card">
   <div class="top"><span class="av" id="cav"></span><h3 id="cname"></h3></div>
@@ -210,7 +260,7 @@ document.addEventListener('pointerdown',e=>{if(e.target.closest('.btn,summary'))
 let me=null,link='',db=null,gender='';
 try{me=JSON.parse(localStorage.getItem('ltq')||'null')}catch(e){}
 const grp=()=>me&&(me.role==='teacher'?me.group==='female':me.gender==='Female')?'female':'male';
-const show=id=>{document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==id);scrollTo(0,0)};
+const show=id=>{document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==id);$('#nav').hidden=!['home','quran','live'].includes(id);document.querySelectorAll('.nb').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===id)));scrollTo(0,0)};
 const okLink=u=>typeof u==='string'&&u.startsWith('https://');
 
 function renderLink(){
@@ -221,7 +271,7 @@ function renderLink(){
 }
 function enter(){
   av($('#acct'),me.name,myPhoto);
-  $('#chip').textContent=me.role==='teacher'?'Teacher account':'Student account';
+  $('#chip').textContent=me.role==='teacher'?'Teacher account':'Student account';$('#greet').textContent='Assalamu alaikum, '+me.name;
   startWatch();show('home');
 }
 function startWatch(){link='';setWa(grp()==='male'?WA_NUMBER:'');renderLink();$('#mtitle').textContent=me.role==='teacher'?'My students':'Classmates';$('#mlist').textContent='';$('#admin').hidden=true;$('#ncomp').hidden=me.role!=='teacher';$('#nlist').textContent='';if(window.cloudWatch)window.cloudWatch(grp());if(window.cloudSocial)window.cloudSocial(me.role,grp(),me)}
@@ -349,6 +399,52 @@ $('#npost').onclick=()=>{const t=$('#ntext').value.trim();
   if(!window.cloudPostNotice){$('#nerr').textContent='Firebase is not connected yet.';return}
   $('#nerr').textContent='Posting...';
   window.cloudPostNotice(grp(),t,nfile).then(()=>{$('#ntext').value='';nfile=null;$('#nfile').value='';$('#nname').textContent='';$('#nerr').textContent=''}).catch(()=>{$('#nerr').textContent='Could not post. Please try again.'})};
+
+const API='https://api.alquran.cloud/v1/',BIS='بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
+const norm=t=>t.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/\u0671/g,'\u0627');
+const adig=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+async function getJ(u){
+  try{const c=await caches.open('ltq-quran');let r=await c.match(u);if(!r){r=await fetch(u);if(!r.ok)throw 0;await c.put(u,r.clone())}return (await r.json()).data}
+  catch(e){const r=await fetch(u);if(!r.ok)throw e;return (await r.json()).data}}
+let surahs=[],cur=0;
+function resumeBtn(){let n=0;try{n=+localStorage.getItem('ltq_last')||0}catch(e){}const b=$('#qresume');if(n&&surahs[n-1]){b.hidden=false;b.textContent='Continue: '+surahs[n-1].englishName;b.onclick=()=>openSurah(n)}}
+async function loadSurahs(){
+  if(surahs.length)return;
+  const box=$('#slist');box.textContent='Loading...';
+  try{surahs=await getJ(API+'surah');box.textContent='';
+    surahs.forEach(x=>{const b=document.createElement('button');b.className='btn ghost wide row2 srow';b.dataset.k=(x.number+' '+x.englishName+' '+x.englishNameTranslation).toLowerCase();
+      const a=document.createElement('span');a.className='av';a.textContent=x.number;
+      const t=document.createElement('span');t.style.flex='1';t.textContent=x.englishName+' - '+x.numberOfAyahs+' ayahs';
+      const r=document.createElement('span');r.className='ar';r.style.fontSize='1.5rem';r.style.lineHeight='1.4';r.textContent=x.name;
+      b.append(a,t,r);b.onclick=()=>openSurah(x.number);box.append(b)});
+    resumeBtn()}
+  catch(e){box.textContent='Could not load the surah list. Please check your internet and try again.'}}
+async function openSurah(n){
+  cur=n;try{localStorage.setItem('ltq_last',n)}catch(e){}
+  const x=surahs[n-1];$('#qlist').hidden=true;$('#reader').hidden=false;scrollTo(0,0);
+  $('#rtitle').textContent=x.englishName;$('#rsub').textContent=x.englishNameTranslation+' | '+x.numberOfAyahs+' ayahs | '+x.revelationType;
+  $('#qaudio').src='https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/'+n+'.mp3';
+  const box=$('#rbody');box.textContent='Loading...';
+  try{
+    const [ar,bn]=await Promise.all([getJ(API+'surah/'+n+'/quran-uthmani'),getJ(API+'surah/'+n+'/bn.bengali')]);
+    if(cur!==n)return;box.textContent='';
+    if(n!==1&&n!==9){const h=document.createElement('p');h.className='ar';h.style.textAlign='center';h.textContent=BIS;box.append(h)}
+    ar.ayahs.forEach((a,i)=>{
+      let t=a.text;if(a.numberInSurah===1&&n!==1&&norm(t).startsWith('بسم الله الرحمن الرحيم'))t=t.split(' ').slice(4).join(' ');
+      const d=document.createElement('div');d.className='ayah';
+      const p=document.createElement('p');p.className='ar';p.lang='ar';p.dir='rtl';p.textContent=t+' \uFD3F'+adig(a.numberInSurah)+'\uFD3E';
+      const q=document.createElement('p');q.className='bn';q.style.margin='4px 0 0';q.textContent=bn.ayahs[i]?bn.ayahs[i].text:'';
+      d.append(p,q);box.append(d)});
+  }catch(e){box.textContent='Could not load this surah. Please check your internet and try again.'}}
+const goQ=()=>{show('quran');loadSurahs()};
+$('#heroQ').onclick=goQ;$('#heroL').onclick=()=>{renderLink();show('live')};
+document.querySelectorAll('.nb').forEach(b=>b.onclick=()=>{const v=b.dataset.v;
+  if(v==='notices'){show('home');setTimeout(()=>$('#notice').scrollIntoView({behavior:'smooth'}),60)}
+  else if(v==='quran')goQ();else{if(v==='live')renderLink();show(v)}});
+$('#qsearch').oninput=()=>{const q=$('#qsearch').value.trim().toLowerCase();document.querySelectorAll('#slist .srow').forEach(b=>b.hidden=!!q&&!b.dataset.k.includes(q))};
+$('#qback').onclick=()=>{$('#reader').hidden=true;$('#qlist').hidden=false;$('#qaudio').pause()};
+$('#qprev').onclick=()=>{if(cur>1)openSurah(cur-1)};$('#qnext').onclick=()=>{if(cur<114)openSurah(cur+1)};
+$('#tbn').onclick=()=>{const b=$('#tbn'),on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));$('#rbody').classList.toggle('nobn',!on)};
 
 function acc(el,data,ar){
   data.forEach(([t,v])=>{
